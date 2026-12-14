@@ -9,9 +9,8 @@ import ThemeToggle from './ThemeToggle.astro';
     <ThemeToggle />
   </div>
   <h1>{profile.name}</h1>
-  <p class="role">
-    {profile.title} · {profile.location}
-  </p>
+  <p class="role">{profile.headline}</p>
+  <p class="current-role">{profile.currentRole} · {profile.location}</p>
   <p class="tagline">{profile.tagline}</p>
   <p class="bio">{profile.bio}</p>
   <nav aria-label="Profiles">
@@ -45,10 +44,16 @@ import ThemeToggle from './ThemeToggle.astro';
   }
 
   .role {
-    margin: 0.5rem 0 1.5rem;
+    margin: 0.5rem 0 0.25rem;
     font-family: var(--font-mono);
     font-size: 0.95rem;
     color: var(--accent);
+  }
+
+  .current-role {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    color: var(--muted);
   }
 
   .tagline {

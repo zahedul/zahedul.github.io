@@ -8,7 +8,7 @@ import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
 import { profile } from '../data/profile';
 
-const pageTitle = `${profile.name}, ${profile.title}`;
+const pageTitle = `${profile.name}, Engineering Leader and Software Architect`;
 const currentYear = new Date().getFullYear();
 ---
 
@@ -29,6 +29,12 @@ const currentYear = new Date().getFullYear();
     </Section>
     <Section id="skills" heading="Tech">
       <Skills />
+    </Section>
+    <Section id="education" heading="Education">
+      <p class="education">
+        <strong>{profile.education.degree}</strong><br />
+        {profile.education.institution} · {profile.education.period}
+      </p>
     </Section>
     <footer>
       <blockquote>{profile.quote}</blockquote>
@@ -56,6 +62,10 @@ const currentYear = new Date().getFullYear();
     font-size: 1.1rem;
     font-style: italic;
     color: var(--text);
+  }
+
+  .education {
+    margin: 0;
   }
 
   footer p {
