@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import Droid from './Droid.astro';
 
 const [firstName, ...restOfName] = profile.name.split(' ');
 const lastName = restOfName.join(' ');
@@ -7,6 +8,7 @@ const externalLinks = profile.links.filter((link) => link.href.startsWith('https
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-name">
+  <Droid class="hero-droid" />
   <div class="intro">
     <p class="kicker">
       <span class="kicker-line" aria-hidden="true"></span>
@@ -47,11 +49,25 @@ const externalLinks = profile.links.filter((link) => link.href.startsWith('https
 
 <style>
   .hero {
+    position: relative;
+    isolation: isolate;
     display: grid;
     gap: 3rem;
     align-items: end;
     padding-block: clamp(3.5rem, 10vw, 7rem) clamp(2rem, 5vw, 4rem);
     border-bottom: 1px solid var(--border);
+  }
+
+  /* Decorative only: kept faint and behind the content so it never competes with the name. */
+  .hero :global(.hero-droid) {
+    position: absolute;
+    z-index: -1;
+    right: -1rem;
+    bottom: 1rem;
+    width: min(70vw, 18rem);
+    height: auto;
+    opacity: 0.12;
+    pointer-events: none;
   }
 
   .kicker {
@@ -199,6 +215,13 @@ const externalLinks = profile.links.filter((link) => link.href.startsWith('https
 
     .portrait {
       width: 20rem;
+    }
+
+    .hero :global(.hero-droid) {
+      right: 22rem;
+      bottom: 2.5rem;
+      width: 16rem;
+      opacity: 0.16;
     }
   }
 </style>
