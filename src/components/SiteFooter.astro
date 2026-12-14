@@ -1,11 +1,17 @@
 ---
 import { profile } from '../data/profile';
+import StarFrieze from './StarFrieze.astro';
+import StarRosette from './StarRosette.astro';
 
 const currentYear = new Date().getFullYear();
 ---
 
 <footer>
+  <StarFrieze class="frieze" />
   <div class="cta frame">
+    <div class="watermark" aria-hidden="true">
+      <StarRosette class="rosette" />
+    </div>
     <p class="caption">Open channel</p>
     <h2>Let's talk</h2>
     <p class="cta-text">Open to conversations about engineering leadership, architecture and backend platforms.</p>
@@ -43,8 +49,33 @@ const currentYear = new Date().getFullYear();
     padding-block: 2rem 4rem;
   }
 
+  footer :global(.frieze) {
+    margin-bottom: 2.5rem;
+  }
+
   .cta {
+    isolation: isolate;
     padding: clamp(1.75rem, 5vw, 3rem);
+  }
+
+  /* Clips the rosette to the panel without clipping the frame's corner brackets. */
+  .watermark {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .watermark :global(.rosette) {
+    position: absolute;
+    top: 50%;
+    right: -5rem;
+    width: 26rem;
+    height: 26rem;
+    color: var(--accent);
+    opacity: 0.12;
+    transform: translateY(-50%);
   }
 
   .caption {

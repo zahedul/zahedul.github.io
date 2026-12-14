@@ -1,0 +1,22 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const RING_RADII = [96, 60];
+---
+
+<svg class={className} viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="0.8">
+    <circle r={RING_RADII[0]} />
+    <rect x="-66" y="-66" width="132" height="132" />
+    <rect x="-66" y="-66" width="132" height="132" transform="rotate(45)" />
+    <rect x="-66" y="-66" width="132" height="132" transform="rotate(22.5)" />
+    <rect x="-66" y="-66" width="132" height="132" transform="rotate(67.5)" />
+    <circle r={RING_RADII[1]} />
+    <rect x="-30" y="-30" width="60" height="60" />
+    <rect x="-30" y="-30" width="60" height="60" transform="rotate(45)" />
+    <circle r="12" />
+  </g>
+</svg>
