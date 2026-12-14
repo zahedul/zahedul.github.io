@@ -5,7 +5,7 @@ import { profile } from '../data/profile';
 
 <BaseLayout title={`Page not found · ${profile.name}`} description="This page does not exist.">
   <main id="content">
-    <p class="code">404</p>
+    <p class="code">404 · Off the map</p>
     <h1>This page doesn't exist.</h1>
     <p><a href="/">Back to {profile.name}'s homepage →</a></p>
   </main>
@@ -30,7 +30,10 @@ import { profile } from '../data/profile';
 
   h1 {
     margin: 0.5rem 0 1rem;
-    font-size: 2rem;
-    letter-spacing: -0.03em;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 7vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
   }
 </style>

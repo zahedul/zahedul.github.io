@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Sidebar from '../components/Sidebar.astro';
+import TopBar from '../components/TopBar.astro';
+import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import About from '../components/About.astro';
 import Impact from '../components/Impact.astro';
@@ -10,29 +11,33 @@ import Skills from '../components/Skills.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import PostList from '../components/PostList.astro';
 import { getPublishedPosts } from '../lib/posts';
+import { findSheetNumber, getVisibleNavItems } from '../lib/navigation';
 import { profile } from '../data/profile';
 
 const HOMEPAGE_POST_LIMIT = 3;
 const latestPosts = (await getPublishedPosts()).slice(0, HOMEPAGE_POST_LIMIT);
+const navItems = await getVisibleNavItems();
+const numberFor = (id: string): string => findSheetNumber(navItems, id);
 const pageTitle = `${profile.name} · Engineering Leader and Software Architect`;
 ---
 
 <BaseLayout title={pageTitle} description={profile.tagline}>
+  <TopBar items={navItems} />
   <div class="page">
-    <Sidebar />
+    <Hero />
     <main id="content">
-      <Section id="about" heading="About">
+      <Section id="about" heading="About" caption="Briefing" sheetNumber={numberFor('about')}>
         <About />
       </Section>
-      <Section id="impact" heading="Impact">
+      <Section id="impact" heading="Impact" caption="Field results" sheetNumber={numberFor('impact')}>
         <Impact />
       </Section>
-      <Section id="experience" heading="Experience">
+      <Section id="experience" heading="Experience" caption="Campaigns" sheetNumber={numberFor('experience')}>
         <Experience />
       </Section>
       {
         latestPosts.length > 0 && (
-          <Section id="writing" heading="Writing">
+          <Section id="writing" heading="Writing" caption="Dispatches" sheetNumber={numberFor('writing')}>
             <PostList posts={latestPosts} />
             <a class="all-writing" href="/writing/">
               All writing →
@@ -40,14 +45,14 @@ const pageTitle = `${profile.name} · Engineering Leader and Software Architect`
           </Section>
         )
       }
-      <Section id="projects" heading="Side projects">
+      <Section id="projects" heading="Side projects" caption="Forged off duty" sheetNumber={numberFor('projects')}>
         <Projects />
       </Section>
-      <Section id="stack" heading="Stack">
+      <Section id="stack" heading="Stack" caption="Arsenal" sheetNumber={numberFor('stack')}>
         <Skills />
       </Section>
-      <SiteFooter />
     </main>
+    <SiteFooter />
   </div>
 </BaseLayout>
 
@@ -55,7 +60,7 @@ const pageTitle = `${profile.name} · Engineering Leader and Software Architect`
   .page {
     max-width: var(--page-max);
     margin: 0 auto;
-    padding-inline: 1.5rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
 
   main {
@@ -65,22 +70,15 @@ const pageTitle = `${profile.name} · Engineering Leader and Software Architect`
   .all-writing {
     display: inline-block;
     margin-top: 1.25rem;
-    font-size: 0.92rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     font-weight: 500;
-  }
-
-  @media (min-width: 64rem) {
-    .page {
-      display: grid;
-      grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr);
-      gap: 5rem;
-      padding-inline: 3rem;
-    }
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   @media print {
     .page {
-      display: block;
       padding: 0;
     }
   }

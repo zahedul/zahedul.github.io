@@ -6,28 +6,63 @@ const [leadParagraph, ...otherParagraphs] = profile.about;
 
 <div class="about">
   <p class="lead">{leadParagraph}</p>
-  {otherParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <div class="detail">
+    {otherParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+    <blockquote class="creed">
+      <p class="creed-label">Creed</p>
+      <p class="creed-text">{profile.quote}</p>
+    </blockquote>
+  </div>
 </div>
 
 <style>
   .about {
-    max-width: 40rem;
-  }
-
-  p {
-    margin: 0 0 1rem;
-    color: var(--muted);
-    font-size: 1.02rem;
+    display: grid;
+    gap: 2rem 4rem;
   }
 
   .lead {
-    color: var(--text);
-    font-size: 1.2rem;
-    line-height: 1.55;
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.5;
     letter-spacing: -0.01em;
   }
 
-  p:last-child {
-    margin-bottom: 0;
+  .detail p {
+    margin: 0 0 1.1rem;
+    color: var(--muted);
+  }
+
+  .creed {
+    margin: 2rem 0 0;
+    padding: 1.1rem 0 0.2rem 1.25rem;
+    border-left: 2px solid var(--rebel);
+  }
+
+  .detail .creed-label {
+    margin: 0;
+    color: var(--rebel);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .detail .creed-text {
+    margin: 0.3rem 0 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 56rem) {
+    .about {
+      grid-template-columns: 1.15fr 1fr;
+    }
   }
 </style>

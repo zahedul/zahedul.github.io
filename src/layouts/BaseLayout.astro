@@ -63,15 +63,14 @@ const structuredData = articleSchema ?? personSchema;
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={shareImageUrl} />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f6f2" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0f10" />
+    <meta name="theme-color" content="#0a0b0d" />
     <meta name="generator" content={Astro.generator} />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <!-- Runs before first paint so a saved theme never flashes the wrong colors. -->
     <script is:inline>
       const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') {
-        document.documentElement.dataset.theme = savedTheme;
+      if (savedTheme === 'light') {
+        document.documentElement.dataset.theme = 'light';
       }
     </script>
   </head>

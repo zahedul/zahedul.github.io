@@ -1,21 +1,23 @@
-<button type="button" class="theme-toggle" aria-label="Toggle dark mode">
-  <span aria-hidden="true">◐</span>
+<button type="button" class="theme-toggle" aria-label="Switch between dark and light theme">
+  <span class="to-light" aria-hidden="true">Daylight</span>
+  <span class="to-dark" aria-hidden="true">Night</span>
 </button>
 
 <script>
   type Theme = 'light' | 'dark';
 
+  // Dark is the default, so only an explicit "light" means light.
   function resolveCurrentTheme(): Theme {
-    const explicitTheme = document.documentElement.dataset.theme;
-    if (explicitTheme === 'light' || explicitTheme === 'dark') {
-      return explicitTheme;
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   }
 
   function toggleTheme(): void {
     const nextTheme: Theme = resolveCurrentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = nextTheme;
+    if (nextTheme === 'light') {
+      document.documentElement.dataset.theme = 'light';
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
     localStorage.setItem('theme', nextTheme);
   }
 
@@ -26,19 +28,35 @@
 
 <style>
   .theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 1.1rem;
+    flex: none;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     cursor: pointer;
   }
 
   .theme-toggle:hover {
     border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* The button names the theme it switches to. */
+  .to-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .to-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='light']) .to-dark {
+    display: inline;
   }
 </style>

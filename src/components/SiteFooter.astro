@@ -5,100 +5,124 @@ const currentYear = new Date().getFullYear();
 ---
 
 <footer>
-  <div class="cta">
+  <div class="cta frame">
+    <p class="caption">Open channel</p>
     <h2>Let's talk</h2>
-    <p>
-      Open to conversations about engineering leadership, architecture and backend platforms.
-    </p>
-    <a class="cta-button" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <p class="cta-text">Open to conversations about engineering leadership, architecture and backend platforms.</p>
+    <div class="cta-actions">
+      <a class="cut-button" href={`mailto:${profile.email}`}>
+        {profile.email} <span aria-hidden="true">→</span>
+      </a>
+      {
+        profile.links
+          .filter((link) => link.href.startsWith('https://'))
+          .map((link) => (
+            <a class="cta-link" href={link.href}>
+              {link.label} ↗
+            </a>
+          ))
+      }
+    </div>
   </div>
 
   <div class="meta">
-    <p class="education">
+    <p>
       <span class="meta-label">Education</span>
       {profile.education.degree}, {profile.education.institution} ({profile.education.period})
     </p>
-    <blockquote>{profile.quote}</blockquote>
-    <p class="copyright">
-      © {currentYear} {profile.name} · Built with Astro, hosted on GitHub Pages
+    <p>
+      <span class="meta-label">Base</span>
+      {profile.location}
     </p>
+    <p class="copyright">© {currentYear} {profile.name}</p>
   </div>
 </footer>
 
 <style>
   footer {
-    padding-block: 3rem 4rem;
-    border-top: 1px solid var(--border);
+    padding-block: 2rem 4rem;
   }
 
   .cta {
-    padding: 2rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background:
-      radial-gradient(30rem 12rem at 100% 0%, var(--glow), transparent 70%),
-      var(--surface);
-    box-shadow: var(--shadow);
+    padding: clamp(1.75rem, 5vw, 3rem);
   }
 
-  h2 {
+  .caption {
     margin: 0;
-    font-size: 1.6rem;
-    letter-spacing: -0.03em;
-  }
-
-  .cta p {
-    margin: 0.4rem 0 1.25rem;
-    color: var(--muted);
-  }
-
-  .cta-button {
-    display: inline-block;
-    padding: 0.6rem 1.1rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 600;
-    font-size: 0.92rem;
-    transition: background-color 0.15s ease;
-  }
-
-  .cta-button:hover {
-    background: var(--accent-strong);
-    color: var(--bg);
-  }
-
-  .meta {
-    margin-top: 2.5rem;
-    color: var(--muted);
-    font-size: 0.88rem;
-  }
-
-  .meta-label {
-    display: block;
-    margin-bottom: 0.2rem;
-    color: var(--faint);
+    color: var(--rebel);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
-  .education {
-    margin: 0 0 1.5rem;
+  h2 {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
   }
 
-  blockquote {
-    margin: 0 0 0.5rem;
-    color: var(--text);
+  .cta-text {
+    max-width: 32rem;
+    margin: 1rem 0 1.75rem;
+    color: var(--muted);
     font-size: 1.05rem;
-    font-style: italic;
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .cta-link {
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cta-link:hover {
+    color: var(--accent);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin-top: 2.5rem;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .meta p {
+    margin: 0;
+  }
+
+  .meta-label {
+    margin-right: 0.6rem;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   .copyright {
-    margin: 0;
+    margin-left: auto !important;
     color: var(--faint);
-    font-size: 0.8rem;
+  }
+
+  @media (max-width: 40rem) {
+    .copyright {
+      margin-left: 0 !important;
+    }
   }
 </style>

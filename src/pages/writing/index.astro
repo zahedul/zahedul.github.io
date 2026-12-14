@@ -11,7 +11,7 @@ const posts = await getPublishedPosts();
   title={`Writing · ${profile.name}`}
   description="Notes on backend architecture, databases, migrations and leading engineering teams."
 >
-  <p class="eyebrow">Writing</p>
+  <p class="eyebrow">Dispatches</p>
   <h1>Notes from the backend</h1>
   <p class="intro">
     Architecture, databases, migrations and leading engineering teams: what worked, what didn't, and why.
@@ -32,9 +32,11 @@ const posts = await getPublishedPosts();
 
   h1 {
     margin: 0.5rem 0 0;
-    font-size: clamp(2rem, 5vw, 2.6rem);
-    letter-spacing: -0.035em;
-    line-height: 1.1;
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
   }
 
   .intro {

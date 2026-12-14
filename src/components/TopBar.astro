@@ -1,0 +1,172 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import type { NumberedNavItem } from '../lib/navigation';
+
+interface Props {
+  items: NumberedNavItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<header class="top-bar no-print">
+  <a class="mark" href="#top" aria-label="Back to top">
+    <span class="mark-box">ZA</span>
+    <span class="mark-label">Zahedul Alam</span>
+  </a>
+  <nav aria-label="Sections">
+    <ul>
+      {
+        items.map((item) => (
+          <li>
+            <a href={`#${item.id}`} data-section-link={item.id}>
+              <span class="tab-number">{item.sheetNumber}</span>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <ThemeToggle />
+</header>
+
+<script>
+  function highlightVisibleSection(): void {
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-section-link]');
+    const sections = [...links]
+      .map((link) => document.getElementById(link.dataset.sectionLink ?? ''))
+      .filter((section): section is HTMLElement => section !== null);
+
+    const markActive = (activeId: string): void => {
+      links.forEach((link) => {
+        link.toggleAttribute('aria-current', link.dataset.sectionLink === activeId);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleEntry = entries.find((entry) => entry.isIntersecting);
+        if (!visibleEntry) {
+          return;
+        }
+        markActive(visibleEntry.target.id);
+      },
+      { rootMargin: '-30% 0px -60% 0px' },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  highlightVisibleSection();
+</script>
+
+<style>
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0.7rem clamp(1rem, 3vw, 2rem);
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text);
+  }
+
+  .mark-box {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+  }
+
+  .mark-label {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  nav {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  ul {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .tab-number {
+    color: var(--faint);
+    font-size: 0.62rem;
+  }
+
+  nav a:hover {
+    color: var(--text);
+    border-color: var(--border);
+  }
+
+  nav a[aria-current] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  nav a[aria-current] .tab-number {
+    color: var(--accent);
+  }
+
+  @media (max-width: 52rem) {
+    .mark-label {
+      display: none;
+    }
+
+    ul {
+      justify-content: flex-start;
+    }
+
+    /* Signals that the tab strip scrolls sideways instead of cutting a tab mid-word. */
+    nav {
+      mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+    }
+  }
+</style>

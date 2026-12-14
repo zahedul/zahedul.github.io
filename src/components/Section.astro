@@ -2,49 +2,84 @@
 interface Props {
   id: string;
   heading: string;
+  caption: string;
+  sheetNumber: string;
 }
 
-const { id, heading } = Astro.props;
+const { id, heading, caption, sheetNumber } = Astro.props;
 ---
 
 <section id={id} aria-labelledby={`${id}-heading`}>
-  <h2 id={`${id}-heading`}>{heading}</h2>
+  <header class="section-header">
+    <p class="caption">
+      <span class="number">{sheetNumber}</span>
+      <span class="slash" aria-hidden="true">/</span>
+      {caption}
+    </p>
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <span class="rule" aria-hidden="true"></span>
+  </header>
   <slot />
 </section>
 
 <style>
   section {
-    padding-block: 3rem;
+    padding-block: clamp(3.5rem, 8vw, 6rem);
   }
 
-  section + :global(section) {
-    border-top: 1px solid var(--border);
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    column-gap: 1.5rem;
+    margin-bottom: 2.5rem;
   }
 
-  h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin: 0 0 1.75rem;
-    color: var(--text);
+  .caption {
+    grid-column: 1 / -1;
+    margin: 0 0 0.35rem;
+    color: var(--accent);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
   }
 
-  h2::before {
-    content: '';
-    width: 1.25rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--accent);
+  .number {
+    color: var(--faint);
   }
 
-  @media (min-width: 64rem) {
-    section:first-of-type {
-      padding-top: 5rem;
-    }
+  .slash {
+    margin-inline: 0.4rem;
+    color: var(--rebel);
+  }
+
+  h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .rule {
+    position: relative;
+    height: 1px;
+    margin-bottom: 0.6rem;
+    background: var(--border);
+  }
+
+  .rule::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -3px;
+    width: 7px;
+    height: 7px;
+    background: var(--rebel);
+    transform: rotate(45deg);
   }
 </style>
