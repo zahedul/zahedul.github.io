@@ -1,0 +1,76 @@
+---
+import { profile } from '../data/profile';
+---
+
+<ol>
+  {
+    profile.roles.map((role) => (
+      <li>
+        <h3>
+          {role.companyUrl ? <a href={role.companyUrl}>{role.company}</a> : role.company}
+          {role.isCurrent && <span class="current">Now</span>}
+        </h3>
+        <p>{role.summary}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--border);
+  }
+
+  li + li {
+    margin-top: 0;
+    padding-top: 1.1rem;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0.55rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+
+  li + li::before {
+    top: 1.65rem;
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  .current {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+  }
+</style>

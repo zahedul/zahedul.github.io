@@ -1,0 +1,44 @@
+<button type="button" class="theme-toggle" aria-label="Toggle dark mode">
+  <span aria-hidden="true">◐</span>
+</button>
+
+<script>
+  type Theme = 'light' | 'dark';
+
+  function resolveCurrentTheme(): Theme {
+    const explicitTheme = document.documentElement.dataset.theme;
+    if (explicitTheme === 'light' || explicitTheme === 'dark') {
+      return explicitTheme;
+    }
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function toggleTheme(): void {
+    const nextTheme: Theme = resolveCurrentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    localStorage.setItem('theme', nextTheme);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.theme-toggle').forEach((button) => {
+    button.addEventListener('click', toggleTheme);
+  });
+</script>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+  }
+</style>

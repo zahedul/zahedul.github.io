@@ -1,0 +1,21 @@
+---
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  ul {
+    margin: 0;
+  }
+
+  li::marker {
+    color: var(--accent);
+  }
+</style>

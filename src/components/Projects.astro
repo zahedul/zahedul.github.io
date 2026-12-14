@@ -1,0 +1,92 @@
+---
+import { profile } from '../data/profile';
+---
+
+<div class="grid">
+  {
+    profile.projects.map((project) => (
+      <a class="card" href={project.href}>
+        <h3>{project.name}</h3>
+        <p>{project.description}</p>
+        <ul aria-label="Built with">
+          {project.stack.map((technology) => <li>{technology}</li>)}
+        </ul>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+  }
+
+  h3::after {
+    content: ' ↗';
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  p {
+    flex: 1;
+    margin: 0.4rem 0 0.9rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+  }
+
+  li + li::before {
+    content: '·';
+    margin-right: 0.4rem;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+
+    .card:hover {
+      transform: none;
+    }
+  }
+</style>
