@@ -1,0 +1,258 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { estimateReadingMinutes, formatPostDate, getPublishedPosts, type Post } from '../../lib/posts';
+import { profile } from '../../data/profile';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, publishedAt, updatedAt, tags, isDraft } = post.data;
+---
+
+<ReadingLayout title={`${title} · ${profile.name}`} description={description} article={{ publishedAt, updatedAt }}>
+  <article>
+    <header class="post-header">
+      <p class="meta">
+        <time datetime={publishedAt.toISOString()}>{formatPostDate(publishedAt)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{estimateReadingMinutes(post)} min read</span>
+        {isDraft && <span class="draft">Draft</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="description">{description}</p>
+      {
+        updatedAt && (
+          <p class="updated">
+            Updated <time datetime={updatedAt.toISOString()}>{formatPostDate(updatedAt)}</time>
+          </p>
+        )
+      }
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      tags.length > 0 && (
+        <ul class="tag-list" aria-label="Tags">
+          {tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <aside class="author no-print">
+      <img src={profile.avatarPath} alt="" width="56" height="56" decoding="async" />
+      <div>
+        <p class="author-name">{profile.name}</p>
+        <p class="author-bio">{profile.headline}. {profile.currentRole}.</p>
+        <p class="author-links">
+          <a href="/">More about me</a> · <a href="/writing/">All writing</a> · <a href={`mailto:${profile.email}`}>Reply by email</a>
+        </p>
+      </div>
+    </aside>
+  </article>
+</ReadingLayout>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .draft {
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0.75rem 0 0;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .description {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+
+  .updated {
+    margin: 0.75rem 0 0;
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+
+  .post-header {
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tag-list {
+    margin-top: 2.5rem;
+  }
+
+  .author {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-top: 3rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .author img {
+    flex: none;
+    border-radius: 50%;
+  }
+
+  .author p {
+    margin: 0;
+  }
+
+  .author-name {
+    font-weight: 600;
+  }
+
+  .author-bio {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .author-links {
+    margin-top: 0.4rem !important;
+    font-size: 0.88rem;
+  }
+
+  /* Rendered Markdown has no Astro scope, so these rules target it globally under .prose. */
+  .prose {
+    font-size: 1.06rem;
+    line-height: 1.75;
+  }
+
+  .prose :global(h2) {
+    margin: 2.75rem 0 0.75rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .prose :global(h3) {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1.25rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.35rem;
+  }
+
+  .prose :global(a) {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  .prose :global(a:hover) {
+    text-decoration-color: var(--accent);
+  }
+
+  .prose :global(blockquote) {
+    margin: 1.75rem 0;
+    padding: 0.25rem 0 0.25rem 1.25rem;
+    border-left: 3px solid var(--accent);
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .prose :global(:not(pre) > code) {
+    padding: 0.12rem 0.38rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+  }
+
+  .prose :global(pre) {
+    margin: 1.5rem 0;
+    padding: 1.1rem 1.25rem;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.86rem;
+    line-height: 1.65;
+  }
+
+  .prose :global(pre code) {
+    font-family: var(--font-mono);
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    margin: 1.5rem 0;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.55rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .prose :global(th) {
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .prose :global(hr) {
+    margin: 2.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+</style>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { profile } from '../data/profile';
+
+interface Props {
+  title: string;
+  description: string;
+  article?: { publishedAt: Date; updatedAt?: Date };
+}
+
+const { title, description, article } = Astro.props;
+const currentYear = new Date().getFullYear();
+---
+
+<BaseLayout title={title} description={description} article={article}>
+  <div class="reading">
+    <PageHeader />
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="no-print">
+      <p>© {currentYear} {profile.name}</p>
+      <p><a href="/">About me</a> · <a href={`mailto:${profile.email}`}>Email</a> · <a href="/rss.xml">RSS</a></p>
+    </footer>
+  </div>
+</BaseLayout>
+
+<style>
+  .reading {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding-inline: 1.5rem;
+  }
+
+  main {
+    padding-block: 2.5rem 4rem;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    color: var(--faint);
+    font-size: 0.85rem;
+  }
+
+  footer p {
+    margin: 0;
+  }
+
+  footer a {
+    color: var(--muted);
+  }
+
+  footer a:hover {
+    color: var(--accent);
+  }
+</style>

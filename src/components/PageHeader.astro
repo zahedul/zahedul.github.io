@@ -1,0 +1,63 @@
+---
+import { profile } from '../data/profile';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="page-header no-print">
+  <a class="home" href="/">
+    <img src={profile.avatarPath} alt="" width="32" height="32" decoding="async" />
+    <span>{profile.name}</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="/writing/">Writing</a>
+    <a href="/rss.xml">RSS</a>
+    <ThemeToggle />
+  </nav>
+</header>
+
+<style>
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+
+  .home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .home img {
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+
+  .home:hover {
+    color: var(--accent);
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    color: var(--muted);
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+</style>

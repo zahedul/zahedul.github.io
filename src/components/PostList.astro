@@ -1,0 +1,102 @@
+---
+import { buildPostPath, estimateReadingMinutes, formatPostDate, type Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ol class="post-list">
+  {
+    posts.map((post) => (
+      <li>
+        <article>
+          <p class="meta">
+            <time datetime={post.data.publishedAt.toISOString()}>{formatPostDate(post.data.publishedAt)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{estimateReadingMinutes(post)} min read</span>
+            {post.data.isDraft && <span class="draft">Draft</span>}
+          </p>
+          <h3>
+            <a href={buildPostPath(post)}>{post.data.title}</a>
+          </h3>
+          <p class="description">{post.data.description}</p>
+        </article>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  article {
+    position: relative;
+    margin-inline: -1.25rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  article:hover {
+    border-color: var(--border);
+    background: var(--surface);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+    color: var(--faint);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .draft {
+    padding: 0.05rem 0.45rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  h3 {
+    margin: 0.4rem 0 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  h3 a {
+    color: var(--text);
+  }
+
+  /* Makes the whole card clickable while keeping one link per post for screen readers. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  article:hover h3 a {
+    color: var(--accent);
+  }
+
+  .description {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

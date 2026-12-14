@@ -1,6 +1,10 @@
 ---
 import { navItems, profile } from '../data/profile';
 import ThemeToggle from './ThemeToggle.astro';
+import { getPublishedPosts } from '../lib/posts';
+
+const hasPosts = (await getPublishedPosts()).length > 0;
+const visibleNavItems = navItems.filter((item) => item.id !== 'writing' || hasPosts);
 ---
 
 <header class="sidebar">
@@ -28,7 +32,7 @@ import ThemeToggle from './ThemeToggle.astro';
     <nav class="section-nav no-print" aria-label="Sections">
       <ul>
         {
-          navItems.map((item) => (
+          visibleNavItems.map((item) => (
             <li>
               <a href={`#${item.id}`} data-section-link={item.id}>
                 <span class="nav-line" aria-hidden="true" />
