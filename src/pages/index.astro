@@ -1,74 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
+import Sidebar from '../components/Sidebar.astro';
 import Section from '../components/Section.astro';
-import BulletList from '../components/BulletList.astro';
+import About from '../components/About.astro';
+import Impact from '../components/Impact.astro';
 import Experience from '../components/Experience.astro';
 import Projects from '../components/Projects.astro';
 import Skills from '../components/Skills.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 import { profile } from '../data/profile';
 
-const pageTitle = `${profile.name}, Engineering Leader and Software Architect`;
-const currentYear = new Date().getFullYear();
+const pageTitle = `${profile.name} · Engineering Leader and Software Architect`;
 ---
 
 <BaseLayout title={pageTitle} description={profile.tagline}>
-  <main>
-    <Hero />
-    <Section id="now" heading="What I do now">
-      <BulletList items={profile.focusAreas} />
-    </Section>
-    <Section id="highlights" heading="Highlights">
-      <BulletList items={profile.highlights} />
-    </Section>
-    <Section id="experience" heading="Experience">
-      <Experience />
-    </Section>
-    <Section id="projects" heading="Side projects">
-      <Projects />
-    </Section>
-    <Section id="skills" heading="Tech">
-      <Skills />
-    </Section>
-    <Section id="education" heading="Education">
-      <p class="education">
-        <strong>{profile.education.degree}</strong><br />
-        {profile.education.institution} · {profile.education.period}
-      </p>
-    </Section>
-    <footer>
-      <blockquote>{profile.quote}</blockquote>
-      <p>© {currentYear} {profile.name}</p>
-    </footer>
-  </main>
+  <div class="page">
+    <Sidebar />
+    <main id="content">
+      <Section id="about" heading="About">
+        <About />
+      </Section>
+      <Section id="impact" heading="Impact">
+        <Impact />
+      </Section>
+      <Section id="experience" heading="Experience">
+        <Experience />
+      </Section>
+      <Section id="projects" heading="Side projects">
+        <Projects />
+      </Section>
+      <Section id="stack" heading="Stack">
+        <Skills />
+      </Section>
+      <SiteFooter />
+    </main>
+  </div>
 </BaseLayout>
 
 <style>
-  main {
-    max-width: var(--measure);
+  .page {
+    max-width: var(--page-max);
     margin: 0 auto;
-    padding: 0 1.25rem 3rem;
+    padding-inline: 1.5rem;
   }
 
-  footer {
-    padding-top: 2.25rem;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.9rem;
+  main {
+    min-width: 0;
   }
 
-  blockquote {
-    margin: 0 0 0.75rem;
-    font-size: 1.1rem;
-    font-style: italic;
-    color: var(--text);
+  @media (min-width: 64rem) {
+    .page {
+      display: grid;
+      grid-template-columns: minmax(19rem, 24rem) minmax(0, 1fr);
+      gap: 5rem;
+      padding-inline: 3rem;
+    }
   }
 
-  .education {
-    margin: 0;
-  }
-
-  footer p {
-    margin: 0;
+  @media print {
+    .page {
+      display: block;
+      padding: 0;
+    }
   }
 </style>

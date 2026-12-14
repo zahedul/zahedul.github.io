@@ -1,0 +1,33 @@
+---
+import { profile } from '../data/profile';
+
+const [leadParagraph, ...otherParagraphs] = profile.about;
+---
+
+<div class="about">
+  <p class="lead">{leadParagraph}</p>
+  {otherParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+</div>
+
+<style>
+  .about {
+    max-width: 40rem;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+
+  .lead {
+    color: var(--text);
+    font-size: 1.2rem;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+</style>

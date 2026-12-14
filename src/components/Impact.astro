@@ -1,0 +1,80 @@
+---
+import { profile } from '../data/profile';
+---
+
+<ul class="metrics">
+  {
+    profile.metrics.map((metric) => (
+      <li>
+        <span class="value">{metric.value}</span>
+        <span class="label">{metric.label}</span>
+        <span class="source">{metric.source}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--border);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.35rem 1.4rem 1.2rem;
+    background: var(--surface);
+  }
+
+  .value {
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    flex: 1;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  @media (min-width: 40rem) {
+    .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 30rem) {
+    li {
+      padding: 1.1rem 1rem 1rem;
+    }
+
+    .value {
+      font-size: 1.6rem;
+    }
+  }
+
+  .source {
+    margin-top: 0.4rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title={`Page not found · ${profile.name}`} description="This page does not exist.">
+  <main id="content">
+    <p class="code">404</p>
+    <h1>This page doesn't exist.</h1>
+    <p><a href="/">Back to {profile.name}'s homepage →</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+  main {
+    display: grid;
+    place-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .code {
+    margin: 0;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+  }
+
+  h1 {
+    margin: 0.5rem 0 1rem;
+    font-size: 2rem;
+    letter-spacing: -0.03em;
+  }
+</style>
